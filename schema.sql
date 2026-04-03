@@ -1,0 +1,16 @@
+CREATE TABLE User (
+    userID INTEGER PRIMARY KEY,
+    age INTEGER NOT NULL,
+    gender TEXT NOT NULL
+);
+
+CREATE TABLE ReadingHabit (
+    habitID INTEGER PRIMARY KEY,
+    userID INTEGER NOT NULL,
+    pagesRead INTEGER NOT NULL,
+    book TEXT NOT NULL,
+    submissionMoment TEXT NOT NULL,
+    FOREIGN KEY (userID) REFERENCES User(userID)
+);
+
+ALTER TABLE User ADD COLUMN Name TEXT;
